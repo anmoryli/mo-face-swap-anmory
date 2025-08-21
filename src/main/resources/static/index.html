@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Swap MO- Free AI Face Swap Tool - Swap Faces in Photos & Videos</title>
+    <meta name="description" 
+        content="Swap faces in photos and videos with our free AI tool. No registration required, 24-hour auto-delete, and natural results. Try MO Face Swap online now!">
+    <meta name="keywords" 
+        content="face swap, AI face swap, photo face swap, video face swap, free face swap online, face changer tool">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="MO Face Swap - Free AI Face Swap Online">
+    <meta property="og:description"
+        content="Free AI-powered face swap tool for photos and videos. Swap faces instantly with our advanced AI technology.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://anmory.com">
+    <link rel="canonical" href="https://anmory.com">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="./public/icon.svg" type="image/x-icon">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#" class="logo">Face Swap MO</a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#" class="btn btn-secondary">☕ Buy Me A Coffee</a></li>
+                </ul>
+                <button class="theme-toggle" id="themeToggle">🌙</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Free AI Face Swap Online</h1>
+                    <p>Transform photos and videos with advanced AI technology. Completely free with daily limits -
+                        no registration required!</p>
+                    <div class="hero-stats">
+                        <span>100% Free</span>
+                        <span>Instant Results</span>
+                        <span>Privacy Protected</span>
+                        <span>Mobile Friendly</span>
+                    </div>
+                </div>
+                <div class="hero-demo">
+                    <img src="./public/image_0001.png" alt="AI face swap example - before and after comparison" class="demo-image" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Face Swap Section -->
+    <section class="section">
+        <div class="container">
+            <div class="card">
+                <h2 class="text-center">AI Face Swap Tools</h2>
+                <p class="text-center text-secondary mb-3">Choose your preferred face swap method below</p>
+
+                <!-- Tabs -->
+                <div class="swap-tabs">
+                    <button class="tab-btn active" data-tab="image-swap">Image Swap</button>
+                    <button class="tab-btn" data-tab="video-swap">Video/GIF Swap</button>
+                    <button class="tab-btn" data-tab="multi-swap">Multi Swap</button>
+                    <button class="tab-btn" data-tab="batch-swap">Batch Swap</button>
+                </div>
+
+                <!-- Image Swap Tab -->
+                <div id="image-swap" class="tab-content active">
+                    <div class="upload-section">
+                        <div class="upload-area" id="sourceUpload">
+                            <div class="upload-content">
+                                <h4>Source Image</h4>
+                                <p>Upload or Drag the image you want to change</p>
+                                <input type="file" id="sourceFile" accept="image/*" style="display: none;">
+                                <div class="preview-container" id="sourcePreview"></div>
+                            </div>
+                        </div>
+                        <div class="upload-area" id="targetUpload">
+                            <div class="upload-content">
+                                <h4>Target Face</h4>
+                                <p>Upload or Drag the face you want to use</p>
+                                <input type="file" id="targetFile" accept="image/*" style="display: none;">
+                                <div class="preview-container" id="targetPreview"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Completely separated URL inputs from file uploads -->
+                    <!-- <div class="url-section">
+                        <h4>Or Use URLs Instead</h4>
+                        <div class="url-input-row">
+                            <div class="url-input-group">
+                                <label>Source Image URL:(With Face)</label>
+                                <input type="url" class="url-input" id="sourceUrl" placeholder="Paste source image URL">
+                                <button class="btn btn-secondary load-btn" onclick="loadUrlPreview('sourceUrl', 'sourcePreview')">Load</button>
+                            </div>
+                            <div class="url-input-group">
+                                <label>Target Image URL:(Your Face)</label>
+                                <input type="url" class="url-input" id="targetUrl" placeholder="Paste target face URL">
+                                <button class="btn btn-secondary load-btn" onclick="loadUrlPreview('targetUrl', 'targetPreview')">Load</button>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <div class="text-center">
+                        <button class="btn btn-primary" id="swapImageBtn">
+                            <span class="loading hidden"></span>
+                            Swap Faces
+                        </button>
+                        <button class="btn btn-secondary ml-2" onclick="resetTab('image-swap')">Reset</button>
+                        <p class="mt-1 text-muted">Daily limit: <span id="imageSwapLimit">20</span> remaining</p>
+                    </div>
+                </div>
+
+                <!-- Video Swap Tab -->
+                <div id="video-swap" class="tab-content">
+                    <div class="upload-section">
+                        <div class="upload-area" id="videoSourceUpload">
+                            <div class="upload-content">
+                                <h4>Source Video</h4>
+                                <p>Upload or Drag the video/gif you want to change</p>
+                                <input type="file" id="videoSourceFile" accept="video/*" style="display: none;">
+                                <div class="preview-container" id="videoSourcePreview"></div>
+                            </div>
+                        </div>
+                        <div class="upload-area" id="videoTargetUpload">
+                            <div class="upload-content">
+                                <h4>Target Face</h4>
+                                <p>Upload or Drag the face you want to use</p>
+                                <input type="file" id="videoTargetFile" accept="image/*" style="display: none;">
+                                <div class="preview-container" id="videoTargetPreview"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Completely separated URL inputs from file uploads -->
+                    <!-- <div class="url-section">
+                        <h4>Or Use URLs Instead</h4>
+                        <div class="url-input-row">
+                            <div class="url-input-group">
+                                <label>Source Video URL:</label>
+                                <input type="url" class="url-input" id="videoSourceUrl" placeholder="Paste source video URL">
+                                <button class="btn btn-secondary load-btn" onclick="loadUrlPreview('videoSourceUrl', 'videoSourcePreview')">Load</button>
+                            </div>
+                            <div class="url-input-group">
+                                <label>Target Image URL:</label>
+                                <input type="url" class="url-input" id="videoTargetUrl" placeholder="Paste target face URL">
+                                <button class="btn btn-secondary load-btn" onclick="loadUrlPreview('videoTargetUrl', 'videoTargetPreview')">Load</button>
+                            </div>
+                        </div>
+                    </div> -->
+
+                    <div class="text-center">
+                        <button class="btn btn-primary" id="swapVideoBtn">
+                            <span class="loading hidden"></span>
+                            Swap Video Faces
+                        </button>
+                        <button class="btn btn-secondary ml-2" onclick="resetTab('video-swap')">Reset</button>
+                        <p class="mt-1 text-muted">Daily limit: <span id="videoSwapLimit">8</span> remaining</p>
+                    </div>
+                </div>
+
+                <!-- Multi Swap Tab -->
+                <div id="multi-swap" class="tab-content">
+                    <div class="upload-section">
+                        <div class="upload-area" id="multiSourceUpload">
+                            <div class="upload-content">
+                                <h4>Source Image</h4>
+                                <p>Upload or Drag one image with multiple faces</p>
+                                <input type="file" id="multiSourceFile" accept="image/*" style="display: none;">
+                                <div class="preview-container" id="multiSourcePreview"></div>
+                            </div>
+                        </div>
+                        <div class="upload-area" id="multiTargetUpload">
+                            <div class="upload-content">
+                                <h4>Target Faces</h4>
+                                <p>Upload or Drag multiple face images</p>
+                                <input type="file" id="multiTargetFiles" accept="image/*" multiple
+                                    style="display: none;">
+                                <div class="preview-container" id="multiTargetPreview"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <button class="btn btn-primary" id="swapMultiBtn">
+                            <span class="loading hidden"></span>
+                            Swap Multiple Faces
+                        </button>
+                        <button class="btn btn-secondary ml-2" onclick="resetTab('multi-swap')">Reset</button>
+                        <p class="mt-1 text-muted">Daily limit: <span id="multiSwapLimit">8</span> remaining</p>
+                    </div>
+                </div>
+
+                <!-- Batch Swap Tab -->
+                <div id="batch-swap" class="tab-content">
+                    <div class="upload-section">
+                        <div class="upload-area" id="batchSourceUpload">
+                            <div class="upload-content">
+                                <h4>Source Images</h4>
+                                <p>Upload or Drag up to 10 images for batch processing</p>
+                                <input type="file" id="batchSourceFiles" accept="image/*" multiple
+                                    style="display: none;">
+                                <div class="preview-container" id="batchSourcePreview"></div>
+                            </div>
+                        </div>
+                        <div class="upload-area" id="batchTargetUpload">
+                            <div class="upload-content">
+                                <h4>Target Face</h4>
+                                <p>Upload or Drag one face to apply to all images</p>
+                                <input type="file" id="batchTargetFile" accept="image/*" style="display: none;">
+                                <div class="preview-container" id="batchTargetPreview"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <div class="progress-bar hidden" id="batchProgress">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <button class="btn btn-primary" id="swapBatchBtn">
+                            <span class="loading hidden"></span>
+                            Start Batch Processing
+                        </button>
+                        <button class="btn btn-secondary ml-2" onclick="resetTab('batch-swap')">Reset</button>
+                        <p class="mt-1 text-muted">Daily limit: <span id="batchSwapLimit">3</span> remaining</p>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-section hidden" id="resultsSection">
+                    <h3>Results</h3>
+                    <p class="text-warning mb-2">⚠️ Files are stored for 24 hours only. Please download your results!
+                    </p>
+                    <div class="result-grid" id="resultGrid"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Image Generation -->
+    <section class="section">
+        <div class="container">
+            <div class="card">
+                <h2 class="text-center">AI Image Generation</h2>
+                <p class="text-center text-secondary mb-3">Generate stunning images with AI</p>
+
+                <div class="ai-generation">
+                    <div class="prompt-section">
+                        <div class="form-group">
+                            <label for="aiPrompt">Prompt *</label>
+                            <textarea id="aiPrompt" placeholder="Describe the image you want to generate..."
+                                required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="aiNegativePrompt">Negative Prompt (Optional)</label>
+                            <textarea id="aiNegativePrompt"
+                                placeholder="What you don't want in the image..."></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="aiWidth">Width</label>
+                                <select id="aiWidth">
+                                    <option value="512">512px</option>
+                                    <option value="768">768px</option>
+                                    <option value="1024" selected>1024px</option>
+                                    <option value="1280">1280px</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="aiHeight">Height</label>
+                                <select id="aiHeight">
+                                    <option value="512">512px</option>
+                                    <option value="768">768px</option>
+                                    <option value="1024" selected>1024px</option>
+                                    <option value="1280">1280px</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-2">
+                            <button class="btn btn-primary" id="generateImageBtn">
+                                <span class="loading hidden"></span>
+                                Generate Image
+                            </button>
+                            <button class="btn btn-secondary ml-2" onclick="resetAIGeneration()">Reset</button>
+                            <p class="mt-1 text-muted">Daily limit: <span id="genImageLimit">50</span> remaining</p>
+                        </div>
+                    </div>
+                    <div class="template-section">
+                        <h4>Template Gallery</h4>
+                        <div class="template-gallery" id="templateGallery">
+                            <!-- Templates will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-section hidden" id="aiResultsSection">
+                    <h3>Generated Images</h3>
+                    <p class="text-warning mb-2">⚠️ Images are stored for 24 hours only. Please download!</p>
+                    <div class="result-grid" id="aiResultGrid"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+        <div class="container">
+            <h2 class="text-center">Features</h2>
+            <div class="result-grid">
+                <div class="card text-center">
+                    <h3>Lightning Fast</h3>
+                    <p>Advanced AI algorithms ensure quick processing times for all your face swap needs.</p>
+                </div>
+                <div class="card text-center">
+                    <h3>High Accuracy</h3>
+                    <p>State-of-the-art facial recognition technology for precise and realistic results.</p>
+                </div>
+                <div class="card text-center">
+                    <h3>Privacy First</h3>
+                    <p>Your images are processed securely and automatically deleted after 24 hours.</p>
+                </div>
+                <div class="card text-center">
+                    <h3>Completely Free</h3>
+                    <p>No hidden costs, no subscriptions. Enjoy generous daily limits at no charge.</p>
+                </div>
+                <div class="card text-center">
+                    <h3>Mobile Ready</h3>
+                    <p>Works perfectly on all devices - desktop, tablet, and mobile.</p>
+                </div>
+                <div class="card text-center">
+                    <h3>Multiple Formats</h3>
+                    <p>Support for images, videos, batch processing, and multi-face swapping.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="card">
+                <h2 class="text-center">About MO Face Swap</h2>
+                <div class="text-center">
+                    <p>MO Face Swap is a passion project created by an independent developer, aiming to make creative face swapping technology accessible to everyone, completely free of charge.</p>
+                    <p>Built with carefully selected cutting-edge AI technologies, this platform focuses on delivering natural-looking results with a simple, user-friendly experience. Every feature is designed with everyday users in mind.</p>
+                    <p>What started as a personal experiment has grown into a tool used by people around the world for everything from social media content to creative projects and casual fun.</p>
+                    <p>No registration, no hidden fees, just a straightforward way to explore digital creativity. As a solo developer, I'm committed to continuously improving the service while keeping privacy and simplicity at the core.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="section">
+        <div class="container">
+            <div class="card">
+                <h2 class="text-center">Your History</h2>
+                <p class="text-center text-secondary mb-3">Your history will be stored on server only for 24 hours,
+                    please download quickly!</p>
+                <p class="text-center text-secondary mb-3">View your recent face swaps and generated images</p>
+                <div class="history-grid" id="historyGrid">
+                    <!-- History items will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section">
+        <div class="container">
+            <div class="card">
+                <h2 class="text-center">Frequently Asked Questions</h2>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Is MO Face Swap really free?
+                            <span>+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes! MO Face Swap is completely free to use. We provide generous daily limits for all
+                                features without any hidden costs or subscription fees.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            How long are my files stored?
+                            <span>+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>All uploaded and generated files are automatically deleted after 24 hours for your
+                                privacy and security. Make sure to download your results!</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            What file formats are supported?
+                            <span>+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>We support common image formats (JPG, PNG, WebP) and video formats (MP4, AVI, MOV) for
+                                face swapping.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            Do I need to create an account?
+                            <span>+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>No registration required! We use local storage to track your usage and maintain your
+                                history on your device.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            What are the daily limits?
+                            <span>+</span>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Daily limits: 20 image swaps, 8 video swaps, 8 multi-face swaps, 3 batch operations, and
+                                50 AI image generations.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>MO Face Swap</h4>
+                    <p>Free AI-powered face swap technology for everyone.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="#" id="contentPolicy">Content Policy</a>
+                    <a href="#" id="privacyPolicy">Privacy Policy</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#" id="contactUs">Contact Me</a>
+                    <a href="#" id="buyMeACoffee" class="btn btn-secondary">Buy Me A Coffee</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <!-- 用户总访问量展示 -->
+                <p id="totalVisits">Total Visits: </p>
+                <!-- 总换脸次数 -->
+                <!-- <p id="totalSwaps">Total Swaps: </p> -->
+                <!-- <p id="totalAiGenImg">Total Generate Images: </p> -->
+                <p>Chengdu, China</p>
+                <p>&copy; <span id="currentYear"></span> MO Face Swap. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" title="Back to top">↑</button>
+
+    <script src="main.js"></script>
+    <script>
+        // 获取当前年份并设置到span元素中
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

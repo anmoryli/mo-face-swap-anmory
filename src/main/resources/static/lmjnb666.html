@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MO Face Swap - Admin Dashboard</title>
+  <link rel="icon" href="./public/icon.svg" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css"/>
+</head>
+<body>
+  <!-- 顶栏 -->
+  <header class="admin-header">
+    <div class="container nav">
+      <div class="brand">
+        <h1>MO Face Swap · Admin</h1>
+        <div class="sub">用户与接口看板</div>
+      </div>
+      <div class="toolbar">
+        <div id="clock" class="clock">--:--:--</div>
+        <button class="icon-btn" id="themeToggle" title="切换主题">🌙</button>
+        <a href="index.html" class="btn btn-secondary">返回站点</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 顶部关键指标 -->
+  <section class="section">
+    <div class="container">
+      <div id="kpis" class="kpi-grid">
+        <!-- Dynamic KPI Data Injected Here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 主面板：分为 自动图表 与 手动分析 两大板块 -->
+  <section class="section">
+    <div class="container card">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="overview">📈 自动图表</button>
+        <button class="tab-btn" data-tab="users">👥 用户</button>
+        <button class="tab-btn" data-tab="swaps">🔄 换脸记录</button>
+        <button class="tab-btn" data-tab="manual">⌨️ 手动分析</button>
+      </div>
+
+      <!-- 自动图表 -->
+      <div id="overview" class="tab-content active">
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3>近 30 天访问量（折线）</h3>
+              <div class="tiny-tip">优先使用 /admin/visits/daily 接口；无则用 DAU 近似</div>
+            </div>
+            <canvas id="visits30Canvas" height="260"></canvas>
+            <div id="visits30Note" class="note"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3>近 14 天日活 DAU（折线）</h3>
+            </div>
+            <canvas id="dau14Canvas" height="260"></canvas>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3>近 7 天请求类型占比（柱状）</h3>
+              <div class="tiny-tip">来源：/admin/requests/frequency</div>
+            </div>
+            <canvas id="reqType7Canvas" height="260"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 用户 -->
+      <div id="users" class="tab-content">
+        <div class="flex-row">
+          <input id="userSearch" class="input" placeholder="根据 UserID 搜索…">
+          <button class="btn btn-primary" onclick="searchUsers()">搜索</button>
+          <button class="btn" onclick="loadAllUsers()">全部用户</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>UserID</th>
+                <th>Image</th>
+                <th>Video</th>
+                <th>Multi</th>
+                <th>Batch</th>
+                <th>AI Gen</th>
+                <th>创建时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="usersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 换脸记录 -->
+      <div id="swaps" class="tab-content">
+        <div class="flex-row">
+          <select id="swapTypeFilter" class="input">
+            <option value="">全部类型</option>
+            <option value="imgSwap">Image Swap</option>
+            <option value="videoSwap">Video Swap</option>
+            <option value="multiSwap">Multi Swap</option>
+            <option value="batchSwap">Batch Swap</option>
+            <option value="aiGenImg">AI Generated</option>
+          </select>
+          <input type="date" id="swapDateFilter" class="input">
+          <button class="btn btn-primary" onclick="filterSwaps()">筛选</button>
+          <button class="btn" onclick="loadAllSwaps()">全部</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>SwapID</th>
+                <th>UserID</th>
+                <th>类型</th>
+                <th>文件路径</th>
+                <th>创建时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="swapsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 手动分析 -->
+      <div id="manual" class="tab-content">
+        <div class="grid-2">
+          <div class="card-inner">
+            <h3>请求频率（按类型统计）</h3>
+            <div class="flex-row">
+              <input type="datetime-local" id="frequencyStartTime" class="input">
+              <input type="datetime-local" id="frequencyEndTime" class="input">
+              <button class="btn btn-primary" onclick="getRequestFrequency()">查询</button>
+            </div>
+            <div id="frequencyResults" class="mt"></div>
+          </div>
+
+          <div class="card-inner">
+            <h3>用户活动轨迹</h3>
+            <div class="flex-row">
+              <input type="number" id="traceUserId" placeholder="UserID" class="input">
+              <input type="datetime-local" id="traceStartTime" class="input">
+              <input type="datetime-local" id="traceEndTime" class="input">
+              <button class="btn btn-primary" onclick="getUserTrace()">查询</button>
+            </div>
+            <div id="traceResults" class="mt"></div>
+          </div>
+
+          <div class="card-inner">
+            <h3>DAU（某日）& 趋势</h3>
+            <div class="flex-row">
+              <input type="date" id="dauDate" class="input">
+              <button class="btn btn-primary" onclick="getDailyActiveUsers()">查询 DAU</button>
+              <button class="btn" onclick="getDauTrend()">近 7 天趋势</button>
+            </div>
+            <div id="dauResults" class="mt"></div>
+          </div>
+
+          <div class="card-inner">
+            <h3>异常用户检测</h3>
+            <div class="flex-row">
+              <input type="datetime-local" id="abnormalStartTime" class="input">
+              <input type="datetime-local" id="abnormalEndTime" class="input">
+              <input type="number" id="abnormalThreshold" class="input" placeholder="阈值" value="10">
+              <button class="btn btn-primary" onclick="getAbnormalUsers()">检测</button>
+            </div>
+            <div id="abnormalResults" class="mt"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 通用弹窗 -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
